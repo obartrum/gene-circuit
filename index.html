@@ -137,6 +137,23 @@
       color: #d4d4d4;
     }
 
+    /* making the components page white, to put in pictures! */
+
+    header {
+      background: var(--bg);
+    }
+
+    body:has(#page-components.active) {
+      background: #fff;
+    }
+
+    #page-components {
+      color: #000;
+    }
+
+    #page-components p {
+      color: #333;
+    }
     .app-grid {
       display: grid;
       grid-template-columns: 205px minmax(500px, 1fr) 285px;
@@ -500,59 +517,45 @@
 
   </section>
 
-  <!-- Components -->
+  <section id="page-basics" class="page text-page">
+    <h2> the basics </h2>
+    <p> an overview of foundational ideas, to understand how gene circuits work </p>
+    /* add central dogma figure here! */
+  </section>
+    
   <section id="page-components" class="page text-page">
-    <h2>Components</h2>
+    <h2>explanatory cartoons</h2>
 
-    <h3>Promoter</h3>
-    <p>a promoter is a sequence of DNA that is needed to turn a gene on. promoters
-      are located before ('upstream' of) the gene(s) they control.</p>
+    <h3>What's a transcriptional unit?</h3>
+
+    <img src="TranscriptionalUnit.png">
+    
 <br>
-      <p>promoters work by acting as an "on-switch" for transcription. in this sense,
-      promoters are typically classified as acting in a "constitutive" or "inducible"
-      manner. when a promoter is constitutive, this means it is always on. similarly,
-      inducible promoters require another stimulus (an 'inducer') to turn on the promoter.</p>
 <br>
-      <p>promoters can also have different strengths! when a promoter is strong, this means
-      it is able to initiate transcription more efficiently. while promoter strength can
-      be controlled by a variety of factors, strength is typically attributed to the
-      promoter's nucleotide sequence.</p>
+
+    <h3> promoter </h3>
+    <p> also featuring inducers, repressors, and activators!</p>
+    <img src="WhatsAPromoter.png">
+<br>
+    <img src="NeedyPromoter.png">
+
+<br>
+<br>
 
     <h3>Kozak Sequence</h3>
-    <p>in mammalian systems, the kozak sequence is located between the promoter, and the
-      corresponding gene.</p>
+     <img src="WhatsaKozak.png">
 <br>
-      <p>after DNA is converted to messenger RNA (mRNA) in transcription,
-      the mRNA is then translated into protein by ribosomes. in order for translation
-      to occur, ribosomes must know where on the mRNA to bind! the kozak sequence allows
-      ribosomes to recognize where to initiate translation.</p>
+<br>
 
 
     <h3>Gene</h3>
-    <p>a gene is a sequence of nucleotides, that encodes a product of interest (usually
-      a protein, but sometimes mRNA!). genes can encode mRNA/proteins that produce a
-      therapeutic effect, are involved in cell processes, or even glow!
-    </p>
+    <img src="WhatsAGene.png">
+<br>
+<br>
 
     <h3>Terminator</h3>
-    <p>simply put, a terminator is a DNA sequence that marks the end of transcription.
-      terminators are located after the gene(s) of interest.
-     </p>
+    <img src="WhatsATerminator.png">
 
-    <h3>Inducer</h3>
-    <p>inducers have the ability to turn on gene expression.</p>
-<br>
-      <p>inducers don't necessarily bind to a promoter. instead, they may activate
-      surrounding regulatory proteins, which then induces transcription by turning the
-      promoter on!
-    </p>
-
-    <h3>Repressor</h3>
-    <p>repressors have the ability to reduce gene expression.
-
-      unlike inducers, repressors usually bind close to the promoter and prevent it from
-      turning on.
-    </p>
   </section>
 
   <!-- Design your circuit -->
@@ -604,11 +607,11 @@
       </div>
 
       <div style="margin-top: 10px;">
-        <button class="button" id="connect-sequence">DNA →</button>
-        <button class="button activate" id="connect-activation">Activate</button>
-        <button class="button repress" id="connect-repression">Repress</button>
-        <button class="button induce" id="connect-induction">Induce</button>
-        <button class="button" id="cancel-connection">Cancel</button>
+        <button class="button" id="connect-sequence">connect DNA segments</button>
+        <button class="button activate" id="connect-activation">activate</button>
+        <button class="button repress" id="connect-repression">repress</button>
+        <button class="button induce" id="connect-induction">induce</button>
+        <button class="button" id="cancel-connection">cancel</button>
       </div>
 
       <div id="status">Load an example or add a part.</div>
