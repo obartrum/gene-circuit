@@ -480,7 +480,7 @@
   <!-- About -->
   <section id="page-about" class="page text-page">
     <h2>About</h2>
-    <p>welcome!<p>
+    <p>welcome!</p>
 <br>
     <p>this is meant to serve as a helpful tool to understand how gene circuits work, by making your own! </p>
 <br>
@@ -1182,6 +1182,7 @@
 
         renderWorkspace();
         renderInspector();
+      });
 
       edgeLayer.appendChild(curve);
 
@@ -1293,7 +1294,7 @@
       }
 
       if (type === "induction") {
-        if (source.kind !== "input" || target.kind !== "promoter") {
+        if (source.kind !== "input" || target.kind !== "gene") {
           return;
         }
       }
@@ -1302,7 +1303,13 @@
         edge.source === source.id &&
         edge.target === target.id &&
         edge.type === type
+
+      if (duplicate) {
+        return;
+      }
       );
+
+      
 
       addEdge(type, source.id, target.id);
 
@@ -1313,8 +1320,8 @@
 
       renderWorkspace();
       renderInspector();
-      updateSimulation();
-
+      updateSimulation()}
+    
     document.getElementById("connect-sequence").addEventListener(
       "click",
       () => startConnection("sequence")
@@ -1804,8 +1811,8 @@
           const regulatoryEdges = state.edges.filter(edge =>
             edge.target === promoter.id &&
             (
-              edge.type === "repression" ||
-              edge.type === "induction"
+              edge.type === "activation" ||
+              edge.type === "repression"
             )
           );
 
@@ -1862,7 +1869,7 @@
 
             const delayedStep = Math.max(
               0,
-              step - Math.round(edge.params.delay / dt)
+              step - 1 - Math.round(edge.params.delay / dt)
             );
 
             const sourceIndex = geneIndexById.get(source.id);
@@ -2176,7 +2183,7 @@
       const promoterR = makeNode("promoter", 25, 160);
       promoterR.name = "promoter";
     
-      const rbsR = makeNode("rbs", 185, 160);
+      const rbsR = makeNode("kozak", 185, 160);
     
       const laci = makeNode("gene", 345, 160);
       laci.name = "repressor gene";
@@ -2191,7 +2198,7 @@
       promoter.params.basal = 0.01;
       promoter.params.maxTx = 2.0;
     
-      const rbs = makeNode("rbs", 185, 360);
+      const rbs = makeNode("kozak", 185, 360);
     
       const reporter = makeNode("gene", 345, 360);
       reporter.name = "reporter gene";
