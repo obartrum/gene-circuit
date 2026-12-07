@@ -6,7 +6,7 @@
   <title>Gene Circuit Builder</title>
 
 
-  /* loading font here :) */
+  <!-- loading font here :) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,6 +16,7 @@
       color-scheme: dark;
       --bg: #000;
       --text: #fff;
+      --hover: #141414;
       --muted: #8a8a8a;
       --line: #262626;
       --control: #3a3a3a;
@@ -158,6 +159,12 @@
     #page-components p {
       color: #333;
     }
+
+    #page-components img {
+      display: block;
+      max-width: 100%;
+    }
+    
     .app-grid {
       display: grid;
       grid-template-columns: 205px minmax(500px, 1fr) 285px;
@@ -472,7 +479,7 @@
 
     <nav class="tabs">
       <button class="tab" data-tab="about">About</button>
-      <button class="tab" data-tab="the basics">the basics</button>
+      <button class="tab" data-tab="basics">the basics</button>
       <button class="tab" data-tab="components">components of a circuit</button>
       <button class="tab" data-tab="design">Design your circuit here!</button>
     </nav>
@@ -503,19 +510,19 @@
   <section id="page-basics" class="page text-page">
     <h2> the basics </h2>
     <p> an overview of foundational ideas, to understand how gene circuits work </p>
-    /* add central dogma figure here! */
+    <!-- add central dogma figure here! -->
   </section>
     
   <section id="page-components" class="page text-page">
     <h1>defining components of a gene circuit</h1>
- <h3>----------------------------------------------------------------</h3>
+<hr>
     <h3>What's a transcriptional unit?</h3>
 
     <img src="TranscriptionalUnit.png">
     
 <br>
 <br>
- <h3>----------------------------------------------------------------</h3>
+<hr>
     <h3> promoter </h3>
     <p> also featuring inducers, repressors, and activators!</p>
     <img src="WhatsAPromoter.png">
@@ -524,18 +531,18 @@
 
 <br>
 <br>
- <h3>----------------------------------------------------------------</h3>
+<hr>
     <h3>Kozak Sequence</h3>
      <img src="WhatsaKozak.png">
 <br>
 <br>
 
- <h3>----------------------------------------------------------------</h3>
+<hr>
     <h3>Gene</h3>
     <img src="WhatsAGene.png">
 <br>
 <br>
- <h3>----------------------------------------------------------------</h3>
+<hr>
     <h3>Terminator</h3>
     <img src="WhatsATerminator.png">
 
@@ -589,7 +596,7 @@
         <svg id="edge-layer"></svg>
       </div>
 
-      /* buttons for 'make your own gene circuit' */
+      <!-- buttons for 'make your own gene circuit' -->
       <div style="margin-top: 10px;">
         <button class="button" id="connect-sequence">connect DNA segments</button>
         <button class="button activate" id="connect-activation">activate</button>
@@ -980,7 +987,6 @@
         function moveNode(moveEvent) {
           const dx = moveEvent.clientX - startMouseX;
           const dy = moveEvent.clientY - startMouseY;
-          }
 
           node.x = clamp(
             startNodeX + dx,
