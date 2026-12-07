@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gene Circuit Builder</title>
 
+
+  /* loading font here :) */
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
   <style>
     :root {
       color-scheme: dark;
@@ -29,8 +35,7 @@
       margin: 0;
       color: var(--text);
       background: var(--bg);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Arial, sans-serif;
+      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       text-transform: lowercase;
     }
 
@@ -199,12 +204,12 @@
     .palette-item:active {
       cursor: grabbing;
     }
-
-    .palette-promoter { border-left-color: var(--blue); }
-    .palette-kozak { border-left-color: var(--orange); }
-    .palette-gene { border-left-color: var(--green); }
-    .palette-terminator { border-left-color: var(--purple); }
-    .palette-input { border-left-color: var(--pink); }
+    
+    .palette-promoter { border-color: var(--blue); }
+    .palette-kozak { border-color: var(--orange); }
+    .palette-gene { border-color: var(--green); }
+    .palette-terminator { border-color: var(--purple); }
+    .palette-input { border-color: var(--pink); }
 
     /* parameters for buttons -- adapted from https://www.w3schools.com/tags/tag_button.asp */
 
@@ -314,37 +319,16 @@
     }
 
     /* making each segment a different color -- for differentiation */
-    .node-promoter { border-left-color: var(--blue); }
-    .node-kozak { border-left-color: var(--orange); }
-    .node-gene { border-left-color: var(--green); }
-    .node-terminator { border-left-color: var(--purple); }
-    .node-input { border-left-color: var(--pink); }
-
-    .node-kind {
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
+    .node-promoter { border-color: var(--blue); }
+    .node-kozak { border-color: var(--orange); }
+    .node-gene { border-color: var(--green); }
+    .node-terminator { border-color: var(--purple); }
+    .node-input { border-color: var(--pink); }
 
     .node-name {
-      margin-top: 7px;
       font-size: 13px;
       font-weight: 700;
       overflow-wrap: break-word;
-    }
-
-    .node-role {
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    #status {
-      min-height: 22px;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 12px;
     }
 
     /* changing parameters for a part! */
@@ -605,6 +589,7 @@
         <svg id="edge-layer"></svg>
       </div>
 
+      /* buttons for 'make your own gene circuit' */
       <div style="margin-top: 10px;">
         <button class="button" id="connect-sequence">connect DNA segments</button>
         <button class="button activate" id="connect-activation">activate</button>
@@ -613,7 +598,6 @@
         <button class="button" id="cancel-connection">cancel</button>
       </div>
 
-      <div id="status">Load an example or add a part.</div>
     </section>
 
     <aside class="panel inspector-panel">
@@ -674,8 +658,6 @@
     const workspace = document.getElementById("workspace");
     const edgeLayer = document.getElementById("edge-layer");
     const inspector = document.getElementById("inspector");
-    const statusBox = document.getElementById("status");
-
 
 /* helpers */
 
@@ -954,23 +936,11 @@
         element.style.left = `${node.x}px`;
         element.style.top = `${node.y}px`;
 
-        const kindLabel = document.createElement("div");
-        kindLabel.className = "node-kind";
-        kindLabel.textContent = kindTitle(node.kind);
-
         const nameLabel = document.createElement("div");
         nameLabel.className = "node-name";
         nameLabel.textContent = node.name;
 
-        element.appendChild(kindLabel);
         element.appendChild(nameLabel);
-
-        if (node.kind === "gene") {
-          const roleLabel = document.createElement("div");
-          roleLabel.className = "node-role";
-          roleLabel.textContent = node.params.role;
-          element.appendChild(roleLabel);
-        }
 
         addNodeBehavior(element, node);
         workspace.appendChild(element);
@@ -1007,14 +977,9 @@
         const startNodeX = node.x;
         const startNodeY = node.y;
 
-        let moved = false;
-
         function moveNode(moveEvent) {
           const dx = moveEvent.clientX - startMouseX;
           const dy = moveEvent.clientY - startMouseY;
-
-          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
-            moved = true;
           }
 
           node.x = clamp(
@@ -1232,13 +1197,7 @@
       if (button) {
         button.classList.add("active");
       }
-
-      const messages = {
-        sequence: " ",
-        activation: " ",
-        repression: " ",
-        induction: " "
-      };
+      
       renderWorkspace();
       renderInspector();
     }
@@ -1645,8 +1604,6 @@
     }
 
     function deleteNode(id) {
-      const node = nodeById(id);
-
       state.nodes = state.nodes.filter(item => item.id !== id);
 
       state.edges = state.edges.filter(edge =>
@@ -1708,7 +1665,6 @@
           return {
             id: gene.id,
             name: gene.name,
-            role: gene.params.role,
             promoter: upstream.promoter,
             translation: upstream.translation,
             mrnaDecay: gene.params.mrnaDecay,
@@ -1829,8 +1785,8 @@
           let activationFactor = 1;
           let repressionFactor = 1;
 
-          // A promoter with activator/input edges is mostly off
-          // unless its activators or inducers are present.
+          // inducer must be present for activator/repressor to work!
+          
           if (activationEdges.length > 0) {
             activationFactor = 1;
 
@@ -1984,7 +1940,7 @@
 
       const maxValue = Math.max(1, ...series.flat());
 
-      // Axes
+      // axes for charts
       svg.appendChild(
         svgElement("line", {
           x1: margin.left,
@@ -2028,7 +1984,7 @@
         label.textContent = value.toFixed(1);
         svg.appendChild(label)}
 
-      // Time labels
+      // time x axis labels
       for (let tick = 0; tick <= 4; tick++) {
         const fraction = tick / 4;
         const x = margin.left + fraction * graphWidth;
@@ -2173,7 +2129,7 @@
    function loadInducibleReporter() {
       resetState();
     
-      // Inducer
+      //  inducer
       const input = makeNode("input", 345, 20);
       input.name = "inducer";
       input.params.mode = "pulse";
@@ -2181,7 +2137,7 @@
       input.params.start = 25;
       input.params.duration = 25;
     
-      // Repressor cassette (e.g. LacI)
+      // repressor component
       const promoterR = makeNode("promoter", 25, 160);
       promoterR.name = "promoter";
     
@@ -2194,7 +2150,7 @@
     
       const terminatorR = makeNode("terminator", 505, 160);
     
-      // Reporter cassette
+      // reporter component (doesen't have to be a reporter!)
       const promoter = makeNode("promoter", 25, 360);
       promoter.name = "inducible promoter";
       promoter.params.basal = 0.01;
@@ -2374,7 +2330,7 @@
         promoterC, kozakC, geneC, terminatorC
       );
 
-      // DNA layout
+      // general layout of DNA
       addEdge("sequence", promoterA.id, kozakA.id);
       addEdge("sequence", kozakA.id, geneA.id);
       addEdge("sequence", geneA.id, terminatorA.id);
@@ -2440,11 +2396,10 @@
 
     const KEEP_CASE = {
       mrna: "mRNA",
-      kozak: "kozak",
       dna: "DNA"
     };
 
-    const KEEP_CASE_PATTERN = /\b(mrna|kozak|dna)\b/gi;
+    const KEEP_CASE_PATTERN = /\b(mrna|dna)\b/gi;
     const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "TEXTAREA", "OPTION", "TITLE"]);
 
     function wrapKeepCase(textNode) {
