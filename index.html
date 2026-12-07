@@ -1134,8 +1134,7 @@
       const x1 = source.x + NODE_WIDTH / 2;
       const x2 = target.x + NODE_WIDTH / 2;
 
-      // If the target sits directly below the source, go straight down
-      // from the bottom of the source. Otherwise arch over the top.
+      // positioning arrows
       const targetBelow =
         Math.abs(x1 - x2) < NODE_WIDTH &&
         target.y > source.y + NODE_HEIGHT;
@@ -1784,7 +1783,7 @@
       genes.forEach((gene, index) => {
         geneIndexById.set(gene.id, index);
 
-        // Small differences prevent perfectly symmetric oscillator states.
+        // oscillations
         mrna[index][0] = index * 0.002;
         protein[index][0] =
           gene.initialProtein + index * 0.01;
