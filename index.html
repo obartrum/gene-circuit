@@ -173,7 +173,18 @@
       display: block;
       max-width: 100%;
     }
-    
+
+        body:has(#page-basics.active) {
+      background: #fff;
+    }
+
+    #page-basics {
+      color: #000;
+    }
+
+    #page-basics p {
+      color: #333;
+    }
     .app-grid {
       display: grid;
       grid-template-columns: 205px minmax(500px, 1fr) 285px;
@@ -509,7 +520,7 @@
   <section id="page-basics" class="page text-page">
     <h2> the basics </h2>
     <p> an overview of foundational ideas, to understand how gene circuits work </p>
-    <!-- add central dogma figure here! -->
+    <img src="CentralDogma.png">
   </section>
     
   <section id="page-components" class="page text-page">
