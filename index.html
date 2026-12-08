@@ -173,8 +173,8 @@
       display: block;
       max-width: 100%;
     }
-
-        body:has(#page-basics.active) {
+    
+    body:has(#page-basics.active) {
       background: #fff;
     }
 
@@ -182,8 +182,8 @@
       color: #000;
     }
 
-    #page-basics p {
-      color: #333;
+    #page-basics {
+      max-width: none;
     }
 
     #page-basics img {
@@ -534,8 +534,9 @@
   </section>
 
   <section id="page-basics" class="page text-page">
-    <h2> the basics </h2>
-    <p> an overview of foundational ideas, to understand how gene circuits work </p>
+    <h1> the basics </h1>
+    <h2> an overview of foundational ideas, to understand how gene circuits work </h2>
+    <hr>
     <img src="CentralDogma.png">
   </section>
     
